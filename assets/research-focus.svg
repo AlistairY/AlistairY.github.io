@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+<title id="title">Learning dynamics and interpretability: research focus</title>
+<desc id="desc">A shared question, how does AI learn, connects training dynamics, representation geometry, and the use of physical knowledge. EoS–PRH connects dynamics and geometry; Structure in Data studies learned regularities; Causal Writability tests how internal knowledge affects video predictions. ArchitectureIQ and Scaling Insight connect these studies to research judgment and reusable understanding.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#71818d" stroke-width="1.4"/></marker>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#e9edf0}.muted{fill:#a7b4bd}.small{font-size:21px}.body{font-size:23px}.topic{font-size:25px;font-weight:600}.work{font-size:21px}.cyan{fill:#a5d6df}.violet{fill:#c2b7e3}.gold{fill:#e0c395}</style></defs>
+<rect x="1" y="1" width="1198" height="788" rx="12" fill="#192026" stroke="#34414a" stroke-width="2"/>
+<text x="600" y="61" text-anchor="middle" font-size="37" font-weight="600">How does AI learn?</text>
+<text x="600" y="99" text-anchor="middle" font-size="24" fill="#b5c5cd">Learning dynamics &amp; interpretability</text>
+<path d="M600 120V142M218 163V142H982V163" fill="none" stroke="#526570" stroke-width="2"/>
+<!-- Three views of the same learning process -->
+<text x="218" y="204" text-anchor="middle" class="topic cyan">Learning dynamics</text>
+<text x="600" y="204" text-anchor="middle" class="topic violet">Representations &amp; geometry</text>
+<text x="982" y="204" text-anchor="middle" class="topic gold">Physical world models</text>
+<text x="218" y="244" text-anchor="middle" class="body">How does learning unfold?</text>
+<text x="600" y="244" text-anchor="middle" class="body">What structure emerges?</text>
+<text x="982" y="244" text-anchor="middle" class="body">When is knowledge used?</text>
+<!-- Schematic training trajectories -->
+<path d="M91 408H344M91 408V281" fill="none" stroke="#526570" stroke-width="2"/>
+<g fill="none" stroke-linecap="round" stroke-width="3.5"><path d="M101 300C134 302 132 377 176 379S215 325 249 339 290 388 337 352" stroke="#a5d6df"/><path d="M101 321C140 324 150 350 178 350S230 392 263 372 301 337 337 350" stroke="#a5d6df" opacity=".45"/><path d="M101 389C145 391 146 380 174 383S221 340 252 351 295 365 337 352" stroke="#c2b7e3" opacity=".65"/></g>
+<circle cx="337" cy="352" r="5" fill="#e9edf0"/>
+<text x="340" y="434" text-anchor="end" class="small muted">training time</text>
+<!-- Changes in representation geometry -->
+<g fill="#c2b7e3"><circle cx="512" cy="328" r="5" opacity=".4"/><circle cx="527" cy="351" r="5" opacity=".6"/><circle cx="510" cy="377" r="5" opacity=".4"/><circle cx="541" cy="392" r="5" opacity=".7"/><circle cx="550" cy="328" r="5" opacity=".6"/><circle cx="566" cy="366" r="5" opacity=".5"/></g>
+<path d="M587 356H618" stroke="#71818d" stroke-width="2" marker-end="url(#arrow)"/>
+<g stroke="#c2b7e3" stroke-width="1.5" opacity=".65" fill="none"><path d="M655 314 690 356 654 395Z"/><ellipse cx="655" cy="314" rx="16" ry="11"/><ellipse cx="690" cy="356" rx="16" ry="11"/><ellipse cx="654" cy="395" rx="16" ry="11"/></g>
+<g fill="#c2b7e3"><circle cx="648" cy="311" r="4"/><circle cx="660" cy="319" r="4"/><circle cx="657" cy="308" r="4"/><circle cx="685" cy="352" r="4"/><circle cx="697" cy="358" r="4"/><circle cx="685" cy="362" r="4"/><circle cx="650" cy="390" r="4"/><circle cx="661" cy="397" r="4"/><circle cx="649" cy="401" r="4"/></g>
+<text x="600" y="434" text-anchor="middle" class="small muted">organization within a network</text>
+<!-- Causal intervention in a predicted motion -->
+<path d="M856 356H1115" stroke="#526570" stroke-width="2"/>
+<path d="M860 355Q890 291 920 355T980 355T1040 355T1100 355" fill="none" stroke="#b9878e" stroke-width="3" stroke-dasharray="7 7" opacity=".8"/>
+<path d="M860 355Q890 291 920 355Q935 419 950 355T980 355T1010 355T1040 355T1070 355T1100 355" fill="none" stroke="#e0c395" stroke-width="3.5"/>
+<path d="M920 287V386" stroke="#a5d6df" stroke-width="2"/><circle cx="920" cy="355" r="6" fill="#a5d6df"/>
+<text x="982" y="434" text-anchor="middle" class="small muted">intervene on internal states</text>
+<path d="M365 352H425M766 352H811" fill="none" stroke="#71818d" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- Projects show how the themes meet -->
+<path d="M92 477H728M92 477V487M728 477V487" fill="none" stroke="#688087" stroke-width="2"/>
+<text x="410" y="520" text-anchor="middle" class="work cyan">EoS–PRH · dynamics &amp; representation alignment</text>
+<text x="600" y="560" text-anchor="middle" class="work violet">Structure in Data</text>
+<text x="982" y="520" text-anchor="middle" class="work gold">Causal Writability</text>
+<text x="982" y="552" text-anchor="middle" class="small muted">in video models</text>
+<!-- Research practice closes the loop -->
+<path d="M58 601H1142" stroke="#34414a" stroke-width="2"/>
+<text x="86" y="646" class="topic">From observations to the next experiment</text>
+<text x="86" y="681" class="small muted">Research judgment · testable explanations · reusable knowledge</text>
+<text x="86" y="737" class="work cyan">ArchitectureIQ</text>
+<text x="294" y="737" class="work violet">AI Research Should Scale Insight</text>
+<path d="M956 730C1036 730 1118 696 1118 642" fill="none" stroke="#71818d" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
