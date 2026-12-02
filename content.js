@@ -18,7 +18,7 @@ window.SITE_CONTENT = {
     "about2": "I’m interested in making sense of how AI learns. My research centers on <strong>learning dynamics and interpretability</strong>: how representations and behaviors emerge during training, and what mechanisms can explain them. I’m especially drawn to complex learning phenomena that might admit a simple, testable explanation, and I enjoy exploring them through theoretical analysis and controlled experiments. My current work approaches these questions through diffusion models and physical world models, representation geometry, and the relationship between data structure and generalization.",
     "questionLabel": "A continuing research question",
     "question": "In what form does learned structure persist, and what makes it available for reuse?",
-    "researchTitle": "Research interests",
+    "researchTitle": "Research focus",
     "researchAside": "",
     "thread1": "Experience",
     "thread2": "Representation",
@@ -114,7 +114,7 @@ window.SITE_CONTENT = {
     {
       "id": "learning-dynamics",
       "category": "learning",
-      "image": "dynamics.svg",
+      "image": "dynamics-light.svg",
       "meta": "LEARNING DYNAMICS · REPRESENTATION GEOMETRY",
       "title": "EoS–PRH: learning dynamics & representation alignment",
       "description": "Two networks can solve the same task while preserving different internal geometries. Deep linear networks let me trace the roles of initialization, learning rate, and training noise.",
@@ -128,7 +128,7 @@ window.SITE_CONTENT = {
     {
       "id": "structance",
       "category": "learning",
-      "image": "structure.svg",
+      "image": "structure-light.svg",
       "meta": "REPRESENTATIONS · PREDICTIVE REGULARITY",
       "title": "Structure in Data",
       "description": "A shared rule can keep helping as a dataset grows. I study the growth of that predictive benefit and its relationship to performance on new problems.",
