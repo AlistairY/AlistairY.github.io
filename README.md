@@ -1,7 +1,22 @@
-# Leqian Yang
+# Leqian Yang Personal Website
 
-Personal academic website: https://alistairy.github.io/
+Published at https://alistairy.github.io/ using GitHub Pages, main branch, repository root.
 
-Static HTML, CSS, and JavaScript. GitHub Pages serves the main branch from the repository root.
+The December 8, 2026 edition includes the combined research-focus illustration and seven projects in three thematic groups:
 
-Content: `content.js`. Layout: `index.html` and `style.css`. CV: `assets/CV-Leqian-Yang.pdf`.
+- AI for AI Research: Meta-Model, followed by Structance, ArchitectureIQ, and AI Research Should Scale Insight, Not Just Compute.
+- Physics & World Models: Causal Writability and RG for AI.
+- Learning Dynamics & Geometry: EoS–PRH.
+
+Project overviews open in accessible dialogs. Paper links and original figures are retained. The header CV opens assets/CV-Leqian-Yang.pdf, the updated two-page CV. The site is English only and stores fonts, scripts, and images locally.
+
+## Editing
+
+- index.html: page structure and research-focus illustration.
+- content.js: biography, thematic groups, and project descriptions.
+- app.js: grouped project rendering, details, image enlargement, and email copying.
+- style.css: handwriting typography, layout, and responsive presentation.
+
+## Rollback
+
+The previous live edition is preserved at branch backup/pre-research-groups-20261208, commit fc87c97840af3886b2d4148c81d6a8518c8d4e54. Restore its website tree in a new commit on main to roll back without rewriting history.

@@ -14,7 +14,7 @@ window.SITE_CONTENT = {
     "orbitCaption": "Representations, dynamics & memory",
     "aboutTitle": "About Me",
     "aboutAside": "",
-    "about1": "I’m Leqian Yang, an undergraduate at the University of Science and Technology of China (USTC) studying artificial intelligence and physics. I am advised by <a href=\"https://kindxiaoming.github.io/\" target=\"_blank\" rel=\"noopener\">Ziming Liu</a> at Tsinghua University and <a href=\"https://www.mit.edu/~ziyinl/\" target=\"_blank\" rel=\"noopener\">Liu Ziyin</a> at MIT.",
+    "about1": "I’m Leqian Yang, an undergraduate at the University of Science and Technology of China (USTC) studying artificial intelligence and physics. I am advised by <a href=\"https://kindxiaoming.github.io/\" target=\"_blank\" rel=\"noopener\">Ziming Liu</a> at Tsinghua University and <a href=\"https://collegeai.tsinghua.edu.cn/en/People/Full_time_PI/Liu_Ziyin.htm\" target=\"_blank\" rel=\"noopener\">Liu Ziyin</a> at Tsinghua University.",
     "about2": "My research in <strong>learning dynamics and interpretability</strong> starts from a simple observation: outward metrics alone rarely reveal what a network has learned or why a training recipe works. Models at the same loss can form different internal geometries, and a model that predicts the wrong trajectory may still encode the right rule internally. To understand these phenomena, I look for <strong>simple, testable mechanisms</strong> by combining theoretical analysis of minimal models with controlled experiments and causal interventions. I study how data structure and optimization dynamics shape internal representations, and how those representations govern behavior in diffusion and physical world models. Stepping back from individual models, I also ask how observing internal dynamics can inform architecture and optimizer choices, and when experience from one training task is useful on another.",
     "questionLabel": "A continuing research question",
     "question": "How does learning work, and when can the knowledge we gain from it be reused?",
@@ -87,6 +87,36 @@ window.SITE_CONTENT = {
   ],
   "projects": [
     {
+      "id": "metamodel",
+      "category": "research",
+      "image": "metamodel-overview.svg",
+      "meta": "META-LEARNING · EXPERIMENT SELECTION",
+      "title": "Meta-Model: Learning from Training Experience",
+      "description": "Can experience from previous experiments help us decide what to train next? I study how models of training behavior can guide architecture and hyperparameter search, and when that experience transfers to a new task.",
+      "question": "A configuration that works on one dataset may fail on another. What should we retain from past experiments, and how should that knowledge be revised as results arrive from a new task?",
+      "approach": "We represent candidate models with executable, typed specifications and learn from their training outcomes. On a new task, a surrogate conditions on observed results and combines uncertainty estimates with a transferable prior to select the next experiments. Matched-observation comparisons separate better use of existing evidence from better experiment selection.",
+      "evidence": "The latest system combines local exploration, global proposals, and a prior whose influence decreases as task-specific evidence accumulates. Across 86 HPO-B test tasks and five initializations per task, the prior reduced mean normalized regret AUC by 29.5% relative to the same search engine without a prior, under a 50-evaluation budget. Earlier controlled studies did not establish a consistent benefit from handcrafted task statistics.",
+      "boundary": "The HPO-B result concerns a specific benchmark and evaluation budget. It does not establish that every task representation helps transfer or that the method is universally better across search spaces.",
+      "caption": "Conceptual schematic: historical training experience is combined with observations from a new task to choose the next experiment. This is not a measured performance plot.",
+      "status": "Ongoing research",
+      "links": []
+    },
+    {
+      "id": "rg4ai",
+      "category": "world",
+      "image": "rg4ai-overview.svg",
+      "meta": "GENERATIVE DYNAMICS · MULTISCALE COMPUTATION",
+      "title": "RG for AI: Multiscale Generative Dynamics",
+      "description": "What should a generative model resolve first: broad spatial structure or fine detail? I explore renormalization-group-inspired generation and how computation should be distributed across spatial scales.",
+      "question": "Coarse-to-fine generation can reduce computation, but discarding high-frequency modes also changes the learning problem. We ask whether its benefits come from the generative path, spatial decimation, or the allocation of training and sampling effort.",
+      "approach": "In a controlled two-ball collision task, models observe four frames and generate the next 28. RG flow matching follows a frequency-dependent path and progressively restores spatial detail across four resolutions. We compare it with linear flow matching and VP, Carosso, and Polchinski diffusion, using ablations that retain full resolution, add register tokens, or redistribute computation across scales.",
+      "evidence": "Preliminary single-seed experiments reveal a quality–compute tradeoff. In a 32.6M-parameter, fixed-update comparison, multiscale RG flow matching lowered future-pixel MSE by 9.0% relative to linear flow matching and reduced measured training-step time by 14.1%. Retaining full resolution further lowered MSE at higher cost, while adding register tokens did not close the quality gap. Current work tests scale sampling and scale-specific parameterization.",
+      "boundary": "These numbers come from small-model diagnostic runs, not the full 490M multi-seed protocol. Equal network-call counts do not imply equal computation when token counts differ, and lower pixel error alone does not establish better physical reasoning.",
+      "caption": "Conceptual schematic of RG generation: detail is restored across 8, 16, 32, and 64 pixel grids, conditioned on four observed video frames. This is not a generated video or an experimental result.",
+      "status": "Ongoing research · preliminary results",
+      "links": []
+    },
+    {
       "id": "world-models",
       "category": "world",
       "image": "causal-writability-figure1.png",
@@ -130,13 +160,14 @@ window.SITE_CONTENT = {
       "category": "learning",
       "image": "structure-sketch.svg",
       "meta": "REPRESENTATIONS · PREDICTIVE REGULARITY",
-      "title": "Structure in Data",
-      "description": "A shared rule can keep helping as a dataset grows. I study the growth of that predictive benefit and its relationship to performance on new problems.",
+      "title": "Structance: Probing Predictive Regularity through Dataset-Size Scaling",
+      "description": "What predictive regularities can a model learn from data? We study how training information gain grows with dataset size, and how the measured structure depends on the model used.",
       "question": "A small model can memorize a small set of arbitrary labels, or learn a rule shared by many examples. As the training set grows, how do those possibilities differ? Can the growth of cumulative prediction gain reveal the use of shared regularity?",
       "approach": "I express prediction gain as bits saved relative to uniform guessing and measure its slope against dataset size. Experiments begin with rules whose information content is known, then extend to modular addition and language, varying architecture, training protocol, input order, and held-out syntactic combinations.",
       "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
       "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
-      "caption": "Conceptual illustration: similar training gains can coexist with different ways of organizing information. Transfer requires a separate test; no experimental measurements are shown."
+      "caption": "Conceptual illustration: similar training gains can coexist with different ways of organizing information. Transfer requires a separate test; no experimental measurements are shown.",
+      "status": "Manuscript in preparation"
     },
     {
       "id": "architectureiq",
@@ -200,5 +231,37 @@ window.SITE_CONTENT = {
       "paperFigure": true
     }
   ],
-  "notes": []
+  "notes": [],
+  "groups": [
+    {
+      "id": "ai-for-ai",
+      "title": "AI for AI Research",
+      "intro": "Learning from training experiments to make better research decisions.",
+      "featured": "metamodel",
+      "relatedLabel": "Related work",
+      "projects": [
+        "metamodel",
+        "structance",
+        "architectureiq",
+        "scaling-insight"
+      ]
+    },
+    {
+      "id": "physics-world-models",
+      "title": "Physics & World Models",
+      "intro": "Bringing physical ideas into generation, and testing the physical knowledge models develop.",
+      "projects": [
+        "world-models",
+        "rg4ai"
+      ]
+    },
+    {
+      "id": "learning-dynamics-geometry",
+      "title": "Learning Dynamics & Geometry",
+      "intro": "Minimal models of how optimization and noise shape representations.",
+      "projects": [
+        "learning-dynamics"
+      ]
+    }
+  ]
 };

@@ -1,10 +1,9 @@
 (() => {
   'use strict';
-  const {ui, areas, projects} = window.SITE_CONTENT;
+  const {ui, projects, groups} = window.SITE_CONTENT;
   const dialog = document.getElementById('detail-dialog');
   const content = document.getElementById('detail-content');
   const list = document.getElementById('project-list');
-  let filter = 'all';
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.querySelectorAll('[data-copy]').forEach(el => {
     const value=ui[el.dataset.copy];
@@ -12,11 +11,16 @@
   });
   document.querySelectorAll('[data-copy-html]').forEach(el => {el.innerHTML=ui[el.dataset.copyHtml];});
   const linksHTML = p => (p.links||[]).map(link=>`<a class="paper-link" href="${escape(link.url)}" target="_blank" rel="noopener">${escape(link.label)}</a>`).join('');
+  function projectHTML(p,compact=false,featured=false){
+    return `<article class="project-row${compact?' project-related':''}${featured?' project-featured':''}" data-project-id="${p.id}"><button class="project-image-button${p.paperFigure?' paper-figure':''}" type="button" data-figure="${p.id}" aria-label="${escape('Enlarge figure: '+p.title)}"><img src="assets/${p.image}" alt="${escape(p.caption||p.title)}" width="300" height="200" loading="lazy"></button><div><p class="project-meta">${escape(p.meta)}</p><h4><button type="button" class="title-button" data-project="${p.id}">${escape(p.title)}</button></h4><p class="project-description">${escape(p.description)}</p><div class="project-actions"><button type="button" class="text-button" data-project="${p.id}">${escape(ui.read)}</button>${linksHTML(p)}<span class="project-status">${escape(p.status||ui.status)}</span></div></div></article>`;
+  }
   function renderProjects(){
-    const visible=projects.filter(p=>filter==='all'||p.category===filter);
-    list.innerHTML=visible.map(p=>`<article class="project-row"><button class="project-image-button${p.paperFigure?' paper-figure':''}" type="button" data-figure="${p.id}" aria-label="${escape('Enlarge figure: '+p.title)}"><img src="assets/${p.image}" alt="${p.paperFigure?escape('Figure 1 — '+p.title):''}" width="300" height="200" loading="lazy"></button><div><p class="project-meta">${escape(p.meta)}</p><h3><button type="button" class="title-button" data-project="${p.id}">${escape(p.title)}</button></h3><p class="project-description">${escape(p.description)}</p><div class="project-actions"><button type="button" class="text-button" data-project="${p.id}">${escape(ui.read)}</button>${linksHTML(p)}<span class="project-status">${escape(p.status||ui.status)}</span></div></div></article>`).join('');
-    document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
-    document.getElementById('filter-status').textContent=`${visible.length} research projects shown`;
+    list.innerHTML=groups.map(g=>{
+      const members=g.projects.map(id=>projects.find(p=>p.id===id)).filter(Boolean);
+      const featured=members.find(p=>p.id===g.featured);
+      const others=members.filter(p=>p!==featured);
+      return `<section class="work-group" id="work-${g.id}" aria-labelledby="group-${g.id}"><header class="work-group-heading"><h3 id="group-${g.id}">${escape(g.title)}</h3><p>${escape(g.intro)}</p></header>${featured?projectHTML(featured,false,true):''}${featured?`<p class="related-label">${escape(g.relatedLabel)}</p>`:''}<div class="group-projects">${others.map(p=>projectHTML(p,!!featured)).join('')}</div></section>`;
+    }).join('');
   }
   function showProject(id){
     const p=projects.find(p=>p.id===id);
@@ -42,16 +46,11 @@
     content.innerHTML=`<h2 id="detail-title">${escape(p.title)}</h2><figure class="detail-figure"><a href="assets/${p.figure||p.image}" target="_blank" rel="noopener" aria-label="Open original figure in a new tab"><img src="assets/${p.figure||p.image}" alt="${escape(p.caption)}"></a><figcaption>${escape(p.caption)}</figcaption></figure><a class="original-figure-link" href="assets/${p.figure||p.image}" target="_blank" rel="noopener">Open original figure</a>`;
     dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';
   }
-  document.getElementById('research-grid').innerHTML=areas.map(a=>`<article class="research-area"><h3>${escape(a.title)}</h3><p>${escape(a.text)}</p><a href="#projects" data-area="${a.filter}">${escape(ui.showProjects)}</a></article>`).join('');
   document.addEventListener('click',e=>{
     const figure=e.target.closest('[data-figure]');
     const project=e.target.closest('[data-project]');
-    const f=e.target.closest('[data-filter]');
-    const area=e.target.closest('[data-area]');
     if(figure)showFigure(figure.dataset.figure);
     if(project)showProject(project.dataset.project);
-    if(f){filter=f.dataset.filter;renderProjects();}
-    if(area){e.preventDefault();filter=area.dataset.area;renderProjects();document.getElementById('projects').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   });
   document.getElementById('copy-email').addEventListener('click',async()=>{
     const local=['yang','leqian'].join('');
