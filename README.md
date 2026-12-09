@@ -8,7 +8,7 @@ The December 8, 2026 edition includes the combined research-focus illustration a
 - Physics & World Models: Causal Writability and RG for AI.
 - Learning Dynamics & Geometry: EoS–PRH.
 
-Project overviews open in accessible dialogs. Paper links and original figures are retained. The header CV opens assets/CV-Leqian-Yang.pdf, the updated two-page CV. The site is English only and stores fonts, scripts, and images locally.
+Project overviews open in accessible dialogs. Paper links and original figures are retained. The public CV download was removed on December 8, 2026. The navigation now points to the contact area for CV requests. Historical Git commits may still contain older CV files; history cleanup is a separate operation. The site is English only and stores fonts, scripts, and images locally.
 
 ## Editing
 
