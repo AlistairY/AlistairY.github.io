@@ -11,17 +11,28 @@
   });
   document.querySelectorAll('[data-copy-html]').forEach(el => {el.innerHTML=ui[el.dataset.copyHtml];});
   const linksHTML = p => (p.links||[]).map(link=>`<a class="paper-link" href="${escape(link.url)}" target="_blank" rel="noopener">${escape(link.label)}</a>`).join('');
+  let workView = 'topic';
   function projectHTML(p,compact=false,featured=false){
-    return `<article class="project-row${compact?' project-related':''}${featured?' project-featured':''}" data-project-id="${p.id}"><button class="project-image-button${p.paperFigure?' paper-figure':''}" type="button" data-figure="${p.id}" aria-label="${escape('Enlarge figure: '+p.title)}"><img src="assets/${p.image}" alt="${escape(p.caption||p.title)}" width="300" height="200" loading="lazy"></button><div><p class="project-meta">${escape(p.meta)}</p><h4><button type="button" class="title-button" data-project="${p.id}">${escape(p.title)}</button></h4><p class="project-description">${escape(p.description)}</p><div class="project-actions"><button type="button" class="text-button" data-project="${p.id}">${escape(ui.read)}</button>${linksHTML(p)}<span class="project-status">${escape(p.status||ui.status)}</span></div></div></article>`;
+    return `<article class="project-row" data-project-id="${p.id}"><button class="project-image-button${p.paperFigure?' paper-figure':''}" type="button" data-figure="${p.id}" aria-label="${escape('Enlarge figure: '+p.title)}"><img src="assets/${p.image}" alt="${escape(p.caption||p.title)}" width="300" height="200" loading="lazy"></button><div class="work-entry-copy"><h4><button type="button" class="title-button" data-project="${p.id}">${escape(p.title)}</button></h4><p class="project-description">${escape(p.summary||p.description)}</p><div class="project-actions"><button type="button" class="text-button" data-project="${p.id}">Overview</button>${linksHTML(p)}<button type="button" class="text-button" data-figure="${p.id}">Figure</button></div></div></article>`;
   }
   function renderProjects(){
+    document.querySelectorAll('[data-work-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.workView===workView)));
+    document.querySelector('.work-topics').hidden=workView!=='topic';
+    if(workView==='all'){
+      const ordered=groups.flatMap(g=>g.projects).map(id=>projects.find(p=>p.id===id)).filter(Boolean);
+      list.innerHTML=ordered.map(p=>projectHTML(p)).join('');
+      return;
+    }
     list.innerHTML=groups.map(g=>{
       const members=g.projects.map(id=>projects.find(p=>p.id===id)).filter(Boolean);
-      const featured=members.find(p=>p.id===g.featured);
-      const others=members.filter(p=>p!==featured);
-      return `<section class="work-group" id="work-${g.id}" aria-labelledby="group-${g.id}"><header class="work-group-heading"><h3 id="group-${g.id}">${escape(g.title)}</h3><p>${escape(g.intro)}</p></header>${featured?projectHTML(featured,false,true):''}${featured?`<p class="related-label">${escape(g.relatedLabel)}</p>`:''}<div class="group-projects">${others.map(p=>projectHTML(p,!!featured)).join('')}</div></section>`;
+      return `<section class="work-group" id="work-${g.id}" aria-labelledby="group-${g.id}"><header class="work-group-heading"><h3 id="group-${g.id}">${escape(g.title)}</h3></header><div class="group-projects">${members.map((p,i)=>`${g.featured&&i===1?`<p class="related-label">${escape(g.relatedLabel)}</p>`:''}${projectHTML(p)}`).join('')}</div></section>`;
     }).join('');
   }
+  document.querySelectorAll('[data-work-view]').forEach(button=>button.addEventListener('click',()=>{
+    workView=button.dataset.workView;
+    renderProjects();
+  }));
+
   function showProject(id){
     const p=projects.find(p=>p.id===id);
     if(!p)return;

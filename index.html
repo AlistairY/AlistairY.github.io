@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/ComicNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PatrickHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=darker-text-20261211">
-  <script src="content.js?v=paper-titles-20261211" defer></script>
-  <script src="app.js?v=paper-titles-20261211" defer></script>
+  <link rel="stylesheet" href="style.css?v=selected-work-20261211">
+  <script src="content.js?v=selected-work-20261211" defer></script>
+  <script src="app.js?v=selected-work-20261211" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -66,8 +66,9 @@
           <a class="focus-image-link" href="assets/research-focus-paper-titles-20261211.png" target="_blank" rel="noopener" aria-label="Open research focus diagram at full size">
             <img src="assets/research-focus-paper-titles-20261211.png" width="1882" height="836" alt="Research map: AI for AI Research and Meta-Model at left; Physics and World Models above Learning Dynamics and Geometry at right." loading="lazy" decoding="async">
           </a>
-          <figcaption><p><strong>AI for AI Research.</strong> My current focus is Meta-Model: using past training experiments to predict how new models will train and decide which experiment to run next. My work on Structance, ArchitectureIQ, and <em>AI Research Should Scale Insight, Not Just Compute</em> explores related questions: what makes data learnable, how we judge training recipes, and what useful knowledge an experiment can leave behind.</p>
-          <p><strong>Physics &amp; World Models.</strong> I study how physical knowledge inside a video model affects its predictions, and how ideas from physics can guide generation. <strong>Learning Dynamics &amp; Geometry.</strong> In simpler networks, I examine how initialization, learning rates, and noise shape the representations that emerge. These directions connect through a shared question: what can we learn from the training process that helps us understand—and improve—the next model?</p></figcaption>
+          <figcaption><p><strong>AI for AI Research.</strong> I study how experience from past experiments can guide research on a new task. Meta-Model brings this question together with my work on data structure, training intuition, and insight-guided experimentation.</p>
+          <p><strong>Physics &amp; World Models.</strong> I use physical ideas to design generative models and causal interventions to test the knowledge they contain.</p>
+          <p><strong>Learning Dynamics &amp; Geometry.</strong> In simple networks, I study how initialization, learning rates, and noise shape internal representations, including why similar performance can emerge from different learning trajectories.</p></figcaption>
         </figure>
         
       </section>
@@ -75,6 +76,8 @@
       <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="section-heading"><h2 id="projects-title" data-copy="projectsTitle">Selected work</h2><span class="section-rule" aria-hidden="true"></span></div>
         
+        <div class="work-browse" aria-label="Work display"><span>View:</span><button type="button" data-work-view="topic" aria-pressed="true">By topic</button><span aria-hidden="true">/</span><button type="button" data-work-view="all" aria-pressed="false">All work</button></div>
+        <nav class="work-topics" aria-label="Research topics"><a href="#work-ai-for-ai">AI for AI Research</a><span aria-hidden="true">/</span><a href="#work-physics-world-models">Physics &amp; World Models</a><span aria-hidden="true">/</span><a href="#work-learning-dynamics-geometry">Learning Dynamics &amp; Geometry</a></nav>
         <div class="project-list" id="project-list"></div>
       </section>
 

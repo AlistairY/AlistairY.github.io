@@ -99,7 +99,8 @@ window.SITE_CONTENT = {
       "boundary": "The HPO-B result concerns a specific benchmark and evaluation budget. It does not establish that every task representation helps transfer or that the method is universally better across search spaces.",
       "caption": "Conceptual schematic: historical training experience is combined with observations from a new task to choose the next experiment. This is not a measured performance plot.",
       "status": "Ongoing research",
-      "links": []
+      "links": [],
+      "summary": "Learning from past training runs to predict model performance and choose the next experiment on a new task."
     },
     {
       "id": "rg4ai",
@@ -114,7 +115,8 @@ window.SITE_CONTENT = {
       "boundary": "These numbers come from small-model diagnostic runs, not the full 490M multi-seed protocol. Equal network-call counts do not imply equal computation when token counts differ, and lower pixel error alone does not establish better physical reasoning.",
       "caption": "Conceptual schematic of RG generation: detail is restored across 8, 16, 32, and 64 pixel grids, conditioned on four observed video frames. This is not a generated video or an experimental result.",
       "status": "Ongoing research · preliminary results",
-      "links": []
+      "links": [],
+      "summary": "Exploring renormalization-inspired generation and the tradeoff between prediction quality and computation across spatial scales."
     },
     {
       "id": "world-models",
@@ -139,7 +141,8 @@ window.SITE_CONTENT = {
           "url": "https://arxiv.org/pdf/2609.15980"
         }
       ],
-      "paperFigure": true
+      "paperFigure": true,
+      "summary": "Testing whether a video model can use the physical knowledge it encodes, through controlled conflicts and internal interventions."
     },
     {
       "id": "learning-dynamics",
@@ -153,7 +156,8 @@ window.SITE_CONTENT = {
       "evidence": "Within the tested configurations, one distributional model connects slowly decaying initial-state memory at low rates, stronger alignment at intermediate rates, and differences maintained by relative fluctuations at higher rates. History interventions also distinguish differences already present across replicas from fluctuations occurring now.",
       "boundary": "The current predictions depend on the studied networks and data. Open problems include long-time behavior with anisotropic data at general finite step sizes, and extensions to deeper or nonlinear networks. Trajectory validation does not yet establish a global common attractor.",
       "figure": "learning-trajectories.png",
-      "caption": "Original experiment figure: training trajectories and late-time geometry under different learning-rate configurations. Curves connect saved checkpoints; task and projection conventions are noted within the figure."
+      "caption": "Original experiment figure: training trajectories and late-time geometry under different learning-rate configurations. Curves connect saved checkpoints; task and projection conventions are noted within the figure.",
+      "summary": "Tracing how initialization, learning rates, and noise shape representation alignment in simple networks."
     },
     {
       "id": "structance",
@@ -167,7 +171,8 @@ window.SITE_CONTENT = {
       "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
       "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
       "caption": "Conceptual illustration: similar training gains can coexist with different ways of organizing information. Transfer requires a separate test; no experimental measurements are shown.",
-      "status": "Ongoing research"
+      "status": "Ongoing research",
+      "summary": "Measuring predictive regularity through dataset-size scaling, and testing how its interpretation depends on the model and training protocol."
     },
     {
       "id": "architectureiq",
@@ -202,7 +207,8 @@ window.SITE_CONTENT = {
           "text": "The models get many questions right, but their choices are not always sensitive to changes in the data. Giving them more time to reason helps surprisingly little. A small collection of explicit lessons helps weaker models more. That leaves a question I find interesting: what would it take to turn a collection of useful training intuitions into knowledge we can reason with?"
         }
       ],
-      "paperFigure": true
+      "paperFigure": true,
+      "summary": "Testing whether language models can anticipate which architectures and training recipes will work on unfamiliar data."
     },
     {
       "id": "scaling-insight",
@@ -228,7 +234,8 @@ window.SITE_CONTENT = {
         }
       ],
       "caption": "Figure 1 from the paper: a schematic comparison of outcome-driven and insight-guided research. The landscape and paths illustrate the research process; they are not experimental measurements.",
-      "paperFigure": true
+      "paperFigure": true,
+      "summary": "Using observations of learning dynamics to form hypotheses, test interventions, and build reusable research knowledge."
     }
   ],
   "notes": [],
