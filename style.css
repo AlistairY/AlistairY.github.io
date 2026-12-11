@@ -88,3 +88,6 @@ h1{font-size:41px;line-height:1.25}
 
 /* CV shared by request; public download withdrawn. */
 .cv-request-note{font-size:15px;color:var(--body);margin:0 0 12px;grid-column:1/-1}#cv-contact{scroll-margin-top:120px}
+
+/* Research map explanation: two readable paragraphs. */
+.focus-figure figcaption p{margin:0 0 12px}.focus-figure figcaption p:last-child{margin-bottom:0}.focus-figure figcaption strong{color:var(--text);font-weight:600}

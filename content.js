@@ -44,7 +44,7 @@ window.SITE_CONTENT = {
     "boundaryHeading": "Open questions",
     "figureHeading": "Experiment figure",
     "noteLabel": "Research note",
-    "showProjects": "Related projects",
+    "showProjects": "My related projects",
     "about3": "I also work on memory in physical systems and the computational methods used to predict them, including thermalization in perturbed Toda chains and learnable operators under finite compute budgets. Simple systems make it possible to turn a broad intuition into a sequence of tractable questions, and to see precisely which part of an explanation the evidence supports.",
     "profileRole": "Undergraduate",
     "profileMajor": "Artificial Intelligence & Physics",
@@ -128,7 +128,7 @@ window.SITE_CONTENT = {
       "evidence": "Correct motion can be restored through internal edits. At a fixed intervention strength, effectiveness closes sharply across network depth, although stronger downstream edits can still recover physical motion. Early writability also distinguishes errors that training later corrects from those that persist. The phenomenon is reproduced in a pretrained 1.3B video model.",
       "boundary": "The effect depends on intervention location and strength. Recovering correct motion in these settings does not by itself establish a general understanding of physics.",
       "caption": "Figure 1 from the paper: appearance–motion conflicts, an internal edit that restores physical motion, and the depth boundary for a fixed-strength intervention.",
-      "status": "ICLR 2027 submission",
+      "status": "Research paper",
       "links": [
         {
           "label": "arXiv",
@@ -167,7 +167,7 @@ window.SITE_CONTENT = {
       "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
       "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
       "caption": "Conceptual illustration: similar training gains can coexist with different ways of organizing information. Transfer requires a separate test; no experimental measurements are shown.",
-      "status": "Manuscript in preparation"
+      "status": "Ongoing research"
     },
     {
       "id": "architectureiq",
@@ -176,7 +176,7 @@ window.SITE_CONTENT = {
       "meta": "AI RESEARCH · TRAINING INTUITION",
       "title": "ArchitectureIQ: On the Measure of Training Intuition",
       "description": "Before running an experiment, researchers usually have a guess about which model or optimizer will work. We built ArchitectureIQ to test whether language models can make these judgments too, and to see where their intuition breaks down.",
-      "status": "ICLR 2027 submission",
+      "status": "Research paper",
       "links": [
         {
           "label": "arXiv",
@@ -211,7 +211,7 @@ window.SITE_CONTENT = {
       "meta": "AI RESEARCH · SCIENTIFIC UNDERSTANDING",
       "title": "AI Research Should Scale Insight, Not Just Compute",
       "description": "A better training result does not always tell us what to try next. We study how observing learning dynamics can help researchers form hypotheses, test interventions, and leave behind knowledge that others can use.",
-      "status": "ICLR 2027 submission",
+      "status": "Research paper",
       "links": [],
       "sections": [
         {
@@ -238,7 +238,7 @@ window.SITE_CONTENT = {
       "title": "AI for AI Research",
       "intro": "Learning from training experiments to make better research decisions.",
       "featured": "metamodel",
-      "relatedLabel": "Related work",
+      "relatedLabel": "My previous and related work",
       "projects": [
         "metamodel",
         "structance",
