@@ -167,15 +167,15 @@ window.SITE_CONTENT = {
     {
       "id": "structance",
       "category": "learning",
-      "image": "structance-schematic-20261211.png",
+      "image": "structance-new-title-schematic-20261211.png",
       "meta": "REPRESENTATIONS · PREDICTIVE REGULARITY",
-      "title": "Structance: Probing Predictive Regularity through Dataset-Size Scaling",
+      "title": "Is Python More 'Structured' Than Chinese? A Universal Ruler for Learnable Structure",
       "description": "What predictive regularities can a model learn from data? We study how training information gain grows with dataset size, and how the measured structure depends on the model used.",
       "question": "A small model can memorize a small set of arbitrary labels, or learn a rule shared by many examples. As the training set grows, how do those possibilities differ? Can the growth of cumulative prediction gain reveal the use of shared regularity?",
       "approach": "I express prediction gain as bits saved relative to uniform guessing and measure its slope against dataset size. Experiments begin with rules whose information content is known, then extend to modular addition and language, varying architecture, training protocol, input order, and held-out syntactic combinations.",
       "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
       "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
-      "caption": "Conceptual overview of Structance: measure cumulative training gain over dataset size, fit a normalized slope on a stated interval, calibrate against known rules, and test transfer separately. The interpretation depends on the model, training budget, and fitting window; no measured results are shown.",
+      "caption": "Conceptual overview of the paper’s learnable-structure measure: measure cumulative training gain over dataset size, fit a normalized slope on a stated interval, calibrate against known rules, and test transfer separately. The interpretation depends on the model, training budget, and fitting window; no measured results are shown.",
       "status": "Ongoing research",
       "summary": "Measuring predictive regularity through dataset-size scaling, and testing how its interpretation depends on the model and training protocol."
     },
