@@ -167,17 +167,17 @@ window.SITE_CONTENT = {
     {
       "id": "structance",
       "category": "learning",
-      "image": "structance-new-title-schematic-20261211.png",
-      "meta": "REPRESENTATIONS · PREDICTIVE REGULARITY",
+      "image": "structance-v5-schematic-20261211.png",
+      "meta": "AI RESEARCH · LEARNABLE STRUCTURE",
       "title": "Is Python More 'Structured' Than Chinese? A Universal Ruler for Learnable Structure",
-      "description": "What predictive regularities can a model learn from data? We study how training information gain grows with dataset size, and how the measured structure depends on the model used.",
-      "question": "A small model can memorize a small set of arbitrary labels, or learn a rule shared by many examples. As the training set grows, how do those possibilities differ? Can the growth of cumulative prediction gain reveal the use of shared regularity?",
-      "approach": "I express prediction gain as bits saved relative to uniform guessing and measure its slope against dataset size. Experiments begin with rules whose information content is known, then extend to modular addition and language, varying architecture, training protocol, input order, and held-out syntactic combinations.",
-      "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
-      "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
-      "caption": "Conceptual overview of the paper’s learnable-structure measure: measure cumulative training gain over dataset size, fit a normalized slope on a stated interval, calibrate against known rules, and test transfer separately. The interpretation depends on the model, training budget, and fitting window; no measured results are shown.",
+      "description": "Small datasets can be memorized. What regularities let a model keep gaining information as more data arrive? We introduce Structance to measure that persistent gain, then compare how different models and corpora reveal different kinds of learnable structure.",
+      "question": "Calling one dataset more structured than another is hard to make precise. A small model may fit arbitrary labels simply by memorizing them. We ask whether scaling the dataset while keeping the model and training procedure fixed can separate this finite memorization gain from gains sustained by reusable regularities.",
+      "approach": "We train a fresh model at each dataset size and convert its final training loss into bits saved over uniform prediction. Structance is the normalized slope of this gain beyond the memorization-dominated regime. Gated teacher–student tasks calibrate the measure against known structure; architecture comparisons, multi-object images, and cellular automata test how the score depends on what the model can learn. A fixed Transformer probe then compares natural language, mathematical expressions, and source code.",
+      "evidence": "In the controlled teacher–student setting, Structance approaches the teacher-label fraction when the rule is learned and random-label gains have saturated. Architecture and labeling controls show that measured structure depends on both model–data fit and target uncertainty. Under the corpus-specific BPE protocol, the 7.36M-parameter Transformer gives Python 0.807, Chinese 0.564, and formal LaTeX expressions 0.818. Corpus mixtures also vary smoothly between their component scores.",
+      "boundary": "The scores describe regularity accessible to the chosen observer. Tokenization, the training procedure, the fitting window, and remaining model mismatch affect the estimate. The large-data theory has explicit assumptions; the observed crossover still needs to be checked for each task and protocol.",
+      "caption": "Overview of the paper’s measurement framework: memory–structure scaling, known-rule calibration, model–data fitness, and corpus comparison under a fixed Transformer probe. The gain curves and process drawings are schematic. The displayed corpus scores are reported estimates from the paper using corpus-specific BPE tokenizers with vocabulary size 50,257.",
       "status": "Ongoing research",
-      "summary": "Measuring predictive regularity through dataset-size scaling, and testing how its interpretation depends on the model and training protocol."
+      "summary": "Measuring learnable structure beyond memorization, with controlled model–data comparisons and a shared probe for code, mathematics, and natural language."
     },
     {
       "id": "architectureiq",
