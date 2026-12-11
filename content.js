@@ -89,7 +89,7 @@ window.SITE_CONTENT = {
     {
       "id": "metamodel",
       "category": "research",
-      "image": "metamodel-overview.svg",
+      "image": "metamodel-schematic-20261211.png",
       "meta": "META-LEARNING · EXPERIMENT SELECTION",
       "title": "Meta-Model: Learning from Training Experience",
       "description": "Can experience from previous experiments help us decide what to train next? I study how models of training behavior can guide architecture and hyperparameter search, and when that experience transfers to a new task.",
@@ -97,7 +97,7 @@ window.SITE_CONTENT = {
       "approach": "We represent candidate models with executable, typed specifications and learn from their training outcomes. On a new task, a surrogate conditions on observed results and combines uncertainty estimates with a transferable prior to select the next experiments. Matched-observation comparisons separate better use of existing evidence from better experiment selection.",
       "evidence": "The latest system combines local exploration, global proposals, and a prior whose influence decreases as task-specific evidence accumulates. Across 86 HPO-B test tasks and five initializations per task, the prior reduced mean normalized regret AUC by 29.5% relative to the same search engine without a prior, under a 50-evaluation budget. Earlier controlled studies did not establish a consistent benefit from handcrafted task statistics.",
       "boundary": "The HPO-B result concerns a specific benchmark and evaluation budget. It does not establish that every task representation helps transfer or that the method is universally better across search spaces.",
-      "caption": "Conceptual schematic: historical training experience is combined with observations from a new task to choose the next experiment. This is not a measured performance plot.",
+      "caption": "Conceptual overview of Meta-Model: training-history priors and new-task observations inform predictions and uncertainty-guided experiment selection. Matched-observation recommendation and active search are evaluated separately. Curves and scores are illustrative, not measured results.",
       "status": "Ongoing research",
       "links": [],
       "summary": "Learning from past training runs to predict model performance and choose the next experiment on a new task."
@@ -105,7 +105,7 @@ window.SITE_CONTENT = {
     {
       "id": "rg4ai",
       "category": "world",
-      "image": "rg4ai-overview.svg",
+      "image": "rg-for-ai-schematic-20261211.png",
       "meta": "GENERATIVE DYNAMICS · MULTISCALE COMPUTATION",
       "title": "RG for AI: Multiscale Generative Dynamics",
       "description": "What should a generative model resolve first: broad spatial structure or fine detail? I explore renormalization-group-inspired generation and how computation should be distributed across spatial scales.",
@@ -113,7 +113,7 @@ window.SITE_CONTENT = {
       "approach": "In a controlled two-ball collision task, models observe four frames and generate the next 28. RG flow matching follows a frequency-dependent path and progressively restores spatial detail across four resolutions. We compare it with linear flow matching and VP, Carosso, and Polchinski diffusion, using ablations that retain full resolution, add register tokens, or redistribute computation across scales.",
       "evidence": "Preliminary single-seed experiments reveal a quality–compute tradeoff. In a 32.6M-parameter, fixed-update comparison, multiscale RG flow matching lowered future-pixel MSE by 9.0% relative to linear flow matching and reduced measured training-step time by 14.1%. Retaining full resolution further lowered MSE at higher cost, while adding register tokens did not close the quality gap. Current work tests scale sampling and scale-specific parameterization.",
       "boundary": "These numbers come from small-model diagnostic runs, not the full 490M multi-seed protocol. Equal network-call counts do not imply equal computation when token counts differ, and lower pixel error alone does not establish better physical reasoning.",
-      "caption": "Conceptual schematic of RG generation: detail is restored across 8, 16, 32, and 64 pixel grids, conditioned on four observed video frames. This is not a generated video or an experimental result.",
+      "caption": "Conceptual overview of RG for AI: frequency-ordered generation and multiscale computation, with method comparisons separating spectral ordering from downsampling. Illustrated fields and curves are schematic, not generated samples or measured performance.",
       "status": "Ongoing research · preliminary results",
       "links": [],
       "summary": "Exploring renormalization-inspired generation and the tradeoff between prediction quality and computation across spatial scales."
@@ -147,7 +147,7 @@ window.SITE_CONTENT = {
     {
       "id": "learning-dynamics",
       "category": "learning",
-      "image": "dynamics-sketch.svg",
+      "image": "eos-prh-schematic-20261211.png",
       "meta": "LEARNING DYNAMICS · REPRESENTATION GEOMETRY",
       "title": "EoS–PRH: learning dynamics & representation alignment",
       "description": "Two networks can solve the same task while preserving different internal geometries. Deep linear networks let me trace the roles of initialization, learning rate, and training noise.",
@@ -155,14 +155,19 @@ window.SITE_CONTENT = {
       "approach": "Starting with embedded deep linear networks, I describe output-relevant and geometric quantities through Gram states and model their finite-step evolution. Experiments track task error and CKA together, then test trajectory predictions by changing layerwise learning rates, shared versus independent minibatches, and training history.",
       "evidence": "Within the tested configurations, one distributional model connects slowly decaying initial-state memory at low rates, stronger alignment at intermediate rates, and differences maintained by relative fluctuations at higher rates. History interventions also distinguish differences already present across replicas from fluctuations occurring now.",
       "boundary": "The current predictions depend on the studied networks and data. Open problems include long-time behavior with anisotropic data at general finite step sizes, and extensions to deeper or nonlinear networks. Trajectory validation does not yet establish a global common attractor.",
-      "figure": "learning-trajectories.png",
-      "caption": "Original experiment figure: training trajectories and late-time geometry under different learning-rate configurations. Curves connect saved checkpoints; task and projection conventions are noted within the figure.",
-      "summary": "Tracing how initialization, learning rates, and noise shape representation alignment in simple networks."
+      "caption": "Conceptual overview of EoS–PRH: paired linear networks, finite-step Gram-state evolution, retained history versus ongoing relative fluctuations, and sampling or cooling interventions. Geometry differences do not by themselves imply information loss. The illustrated trajectories are schematic.",
+      "summary": "Tracing how initialization, learning rates, and noise shape representation alignment in simple networks.",
+      "links": [
+        {
+          "label": "Training trajectories",
+          "url": "assets/learning-trajectories.png"
+        }
+      ]
     },
     {
       "id": "structance",
       "category": "learning",
-      "image": "structure-sketch.svg",
+      "image": "structance-schematic-20261211.png",
       "meta": "REPRESENTATIONS · PREDICTIVE REGULARITY",
       "title": "Structance: Probing Predictive Regularity through Dataset-Size Scaling",
       "description": "What predictive regularities can a model learn from data? We study how training information gain grows with dataset size, and how the measured structure depends on the model used.",
@@ -170,7 +175,7 @@ window.SITE_CONTENT = {
       "approach": "I express prediction gain as bits saved relative to uniform guessing and measure its slope against dataset size. Experiments begin with rules whose information content is known, then extend to modular addition and language, varying architecture, training protocol, input order, and held-out syntactic combinations.",
       "evidence": "Controlled calibrations show slope changes that track the information supplied by known rules. Further comparisons complicate the picture: a higher modular-addition training slope can accompany worse rule-based test accuracy, and similar language-training gains can accompany different transfer behavior.",
       "boundary": "The useful question is now when the slope admits a specific interpretation. Memorization, rule use, and incomplete training need to be separated, and the conclusions tested across models, dataset-size intervals, and budgets. Generalization remains something to measure directly.",
-      "caption": "Conceptual illustration: similar training gains can coexist with different ways of organizing information. Transfer requires a separate test; no experimental measurements are shown.",
+      "caption": "Conceptual overview of Structance: measure cumulative training gain over dataset size, fit a normalized slope on a stated interval, calibrate against known rules, and test transfer separately. The interpretation depends on the model, training budget, and fitting window; no measured results are shown.",
       "status": "Ongoing research",
       "summary": "Measuring predictive regularity through dataset-size scaling, and testing how its interpretation depends on the model and training protocol."
     },
