@@ -32,7 +32,7 @@ window.SITE_CONTENT = {
     "notesTitle": "Blog",
     "notesAside": "",
     "notesIntro": "",
-    "footer": "Learning dynamics & AI interpretability",
+    "footer": "AI & Physics",
     "backTop": "Back to top",
     "close": "Close",
     "read": "Research overview",
