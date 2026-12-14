@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Attention to Attention — Leqian Yang</title>
+<meta name="description" content="2017: Attention Is All You Need. 2027: Attention Is All You Need. When answers become cheaper than electricity, deciding what deserves our attention becomes the whole game.">
+<link rel="canonical" href="https://alistairy.github.io/blog/from-attention-to-attention/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Hand;src:url(../../assets/fonts/PatrickHand-Regular.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;color:#202e35;background:#fff;font:17px/1.68 Georgia,serif}
+body.zh{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,-apple-system,BlinkMacSystemFont,"PingFang SC",serif;line-height:1.85}
+a{color:#106f70;text-underline-offset:.17em}
+a:hover{color:#a84629}
+header,footer{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(91%,1080px);padding:22px 0;border-bottom:1px solid #dce5e6;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header a,footer a{text-decoration:none}
+header a:first-child{display:flex;align-items:center;gap:10px;color:#202e35;font:21px Hand,Georgia,serif}
+footer{border-top:1px solid #dce5e6;border-bottom:0;color:#4a5b65}
+main{width:min(89%,640px);margin:48px auto}
+h1,h2{font-weight:normal;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(33px,4vw,46px);margin:12px 0 14px}
+h2{font-size:clamp(24px,2.6vw,30px);margin:46px 0 16px}
+p{margin:0 0 1.05em}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px;color:#4a5b65;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.meta time{margin-left:16px}
+.switch{display:inline-flex;gap:0}
+.switch button{background:#f2f4f3;border:0;border-radius:0;color:#46555b;padding:6px 13px;font:13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;min-height:32px}
+.switch button:first-child{border-radius:6px 0 0 6px}
+.switch button:last-child{border-radius:0 6px 6px 0}
+.switch button:hover{background:#dfebe9}
+.switch button[aria-pressed=true]{background:#176a69;color:#fff}
+.switch button:focus-visible{outline:2px solid #af472d;z-index:1}
+blockquote.epigraph{margin:0 0 34px;padding:16px 20px;border-left:3px solid #106f70;background:#f6f9f8;color:#202e35;font:18px/1.7 Georgia,serif;letter-spacing:-.01em}
+blockquote.epigraph p{margin:0}
+figure{margin:32px 0;padding:18px 0;border-block:1px solid #dce5e6;break-inside:avoid}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{margin-top:14px;color:#4a5b65;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+hr.section-break{border:0;border-top:1px solid #dce5e6;margin:40px 0 34px}
+#chapters{display:none}
+@media(min-width:1160px){
+  #chapters{display:grid;position:fixed;left:max(24px,calc(50vw - 604px));width:204px;top:148px;font:13px/1.4 system-ui}
+  #chapters a{display:flex;gap:11px;padding:10px 6px 10px 13px;color:#586970;text-decoration:none;border-left:1px solid #dce5e6}
+  #chapters a[aria-current],#chapters a:hover{color:#106f70;border-color:#106f70;background:#f6f9f8}
+  #chapters small{font-size:12px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  main{margin:32px auto}
+  h2{margin-top:36px}
+  header{padding:16px 0}
+  figcaption{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{#chapters,.switch{display:none!important}}
+</style>
+</head>
+<body id="top">
+<header><a href="../../"><img src="../../assets/mark.svg" width="25" height="25" alt="">Leqian Yang</a><a href="../../#notes">← Blog</a></header>
+
+<nav id="chapters" aria-label="In this article">
+  <a href="#top"><small>01</small><span data-en="Proof of work" data-zh="学术界通胀">Proof of work</span></a>
+  <a href="#cheaper-than-electricity"><small>02</small><span data-en="Cheaper than electricity" data-zh="答案比电费便宜">Cheaper than electricity</span></a>
+  <a href="#softmax"><small>03</small><span data-en="Our own Softmax" data-zh="活成自己的 Softmax">Our own Softmax</span></a>
+  <a href="#steering-wheel"><small>04</small><span data-en="The steering wheel" data-zh="交出方向盘之后">The steering wheel</span></a>
+</nav>
+
+<main><article>
+<h1>From Attention to Attention</h1>
+<div class="meta">
+  <div>Leqian Yang <time datetime="2026-12-14">2026.12.14</time></div>
+  <div class="switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</div>
+
+<blockquote class="epigraph">
+  <p>2017: Attention Is All You Need<br>2027: Attention Is All You Need</p>
+</blockquote>
+
+<div id="content-en">
+<p>If you squint at academia over the past few centuries, publishing a paper was basically a Proof-of-Work protocol—except instead of burning electricity on GPUs, it burned grad students’ hairlines, caffeine, and weekends.</p>
+<p>The whole system worked for one simple reason: producing a halfway plausible paper used to be genuinely hard.</p>
+<p>Now compute has blown straight through that proof of work. A grad student can unleash a handful of agents overnight to run ablations, plot figures, and polish rough drafts into crisp native prose, then wake up ready to submit. Better yet, reviewers are drowning too, so they feed the manuscript to an LLM to write the review, and the authors feed the review back to another LLM to draft the rebuttal. It’s a sleek, self-sustaining perpetual-motion machine: AI writes, AI reviews, AI argues, the paper gets accepted—and at no point did a human have to actually care about what was inside.</p>
+<figure>
+  <img src="academic-loop.jpg" alt="Hand-drawn editorial cartoon of three little tin robots running a circular academic publishing conveyor belt while a human researcher watches from the side with a coffee cup" loading="lazy">
+  <figcaption>The academic perpetual-motion machine: AI writes, AI reviews, AI argues, and the accepted papers slide straight into the archive.</figcaption>
+</figure>
+<p>When a top-tier conference acceptance starts suffering from Zimbabwean hyperinflation, academics do the most honest thing possible: they vote with their feet. People still pay lip service to peer review, while quietly migrating to a different currency altogether—impact, influence, an X thread that makes people stop mid-scroll, a demo that hijacks someone’s afternoon. In a word: <strong>Attention</strong>.</p>
+<p>At first, I thought this was just an ivory-tower meltdown. Look up for two seconds, though, and you realize academia isn’t uniquely broken; it’s just the canary in the coal mine, coughing a little louder because it used to pretend it was above the market. Outside the walls, the same hyperinflation is already waist-deep: one person with a few agents can spin up three SaaS products in a week, feeds are flooded with impeccably phrased AI essays, and podcasts, videos, and indie apps pour out like tap water.</p>
+<p>We thought we were entering a golden age of creation. Instead, we walked straight into a mudslide of oversupply.</p>
+
+<h2 id="cheaper-than-electricity">When Answers Are Cheaper Than Electricity</h2>
+<p>From math Olympiads to Silicon Valley whiteboard interviews, being “smart” has always meant being good at solving problems: the industrial era rewarded whoever built factories, the information era rewarded whoever built search and networks. The rules were dead simple—the world throws a problem set at your face, and whoever solves it fastest takes the prize.</p>
+<p>Now we’ve built a machine that spits out answers at a hundred tokens a second for less than the price of the electricity keeping the lights on.</p>
+<p>It feels like walking into a magical restaurant where the kitchen can teleport any dish in the universe onto your table in three seconds, for free. For the first five minutes, you feel like royalty. Ten minutes later, a strange exhaustion sets in. Once cooking is no longer the bottleneck, the hardest job in the room suddenly becomes <strong>figuring out what you actually want to eat</strong>—and stopping yourself from devouring plates of impeccably plated junk just because it’s warm and right in front of you.</p>
+<p>Scarcity didn’t disappear. It just packed its bags and moved upstairs.</p>
+<p>No matter how many orders of magnitude model throughput scales, humans are stuck with a stubborn hardware bottleneck that refuses an upgrade: still twenty-four hours in a day, still two eyeballs, still one nervous system that starts to fry after forty minutes of scrolling. Supply can expand toward infinity, while consumption remains bolted to our biology. Inevitably, all that overproduction jams up at the exit as an acute famine of attention.</p>
+<p>Work itself is mutating into something weirdly theatrical. Soon, running twenty agents in parallel will be mundane. It sounds grand until day two, when you realize you’re less of a visionary architect and more of a frazzled film director barking notes at twenty hyper-caffeinated interns who never sleep, move at blinding speed, and occasionally hallucinate a dinosaur into a period drama.</p>
+<figure>
+  <img src="director-agents.jpg" alt="Hand-drawn editorial cartoon of a tired human in a director's chair surrounded by hyper-enthusiastic little robots, one of whom is proudly holding up a green T-Rex wearing a Victorian powdered wig" loading="lazy">
+  <figcaption>Orchestrating twenty indefatigable interns who move at blinding speed and occasionally hallucinate a dinosaur into a period drama.</figcaption>
+</figure>
+<p>You don’t lay bricks anymore. Your entire job is making split-second calls across dozens of sprinting branches: which path deserves more compute, which output requires a manual autopsy, and which gleaming, confident pile of work belongs straight in the trash.</p>
+<p>Solving problems is turning into a commodity. <strong>Deciding which problems are worth solving</strong> is the new seat of power.</p>
+
+<h2 id="softmax">Becoming Our Own Softmax</h2>
+<p>As someone trained in computer science, there’s an absurd symmetry here that’s hard to ignore.</p>
+<p>Back in 2017, when Vaswani et al. introduced Self-Attention, they were fixing a classic neural network headache. Older architectures like RNNs tried to read a sequence word by word and cram the entire meaning into a single cramped hidden state—like a student trying to memorize a textbook in one breath, forgetting page one by the time they hit page ten.</p>
+<p>Attention pulled off a brilliant cheat: stop trying to remember every word equally. Look across the whole messy room, take your current query, and dynamically assign weights—hand 0.85 to the few things that actually matter right now, and banish everything else past Softmax into the 0.0001 wasteland.</p>
+<p>Ten years later, the boomerang has landed squarely between our eyes.</p>
+<p>We used Attention to build large language models, and those models turned our daily lives into a million-token context window. Every morning you wake up to four hundred new arXiv preprints, twelve open-source repos promising to “change everything,” fifty newsletters, and a bottomless stream of hot takes.</p>
+<p>If you still try to process every element through sheer diligence, you’re just a human RNN in a Transformer world—your gradients will vanish before lunch.</p>
+<p>In this environment, what determines how far a person—or a company—goes is no longer processing speed. It’s the weight-assignment function running inside their head.</p>
+
+<h2 id="steering-wheel">Handing Over the Steering Wheel</h2>
+<p>At this point, the engineer’s reflex kicks in right on cue: <em>“Easy. We’ll just use AI to filter AI.”</em></p>
+<p>An agent to triage my papers, an algorithm to pick my videos, a summarizer to squeeze a three-hundred-page book into three bullet points, and eventually an autonomous research agent to decide what I should be curious about next.</p>
+<p>It sounds seamless. Pause for five seconds and actually look at that picture, though, and it gets a little chilly.</p>
+<p>AI generates the options, AI filters the options, and AI tells you what’s worth caring about. So what, exactly, are you doing in this loop? A warm-blooded rubber stamp? A carbon-based API endpoint whose main contribution is paying the monthly subscription and occasionally clicking <em>Approve</em>?</p>
+<p>Outsourcing execution is liberation. Outsourcing judgment is abdication.</p>
+<p>When anyone can conjure a 90th-percentile painting, essay, or app in thirty seconds, <strong>selection becomes the new creation</strong>. We used to treat “taste” as a slightly pretentious word reserved for art critics and old money; soon it’s going to be the last real moat of human agency.</p>
+<p>Intelligence is turning into a utility, like tap water. Turn the handle and it flows. The one thing you cannot buy by the gallon is <strong>thirst</strong>—desire, taste, that stubborn, irrational pull that refuses to be reduced to a loss function. A model can take an idea from zero to ninety-five, but it will never be able to tell you whether it was worth starting from zero in the first place.</p>
+
+<hr class="section-break">
+<p>Look back at those two identical lines, ten years apart. The irony practically drips off the page.</p>
+<p>2017’s <em>Attention Is All You Need</em> taught machines how to pull signal out of noise.<br>2027’s <em>Attention Is All You Need</em> forces humans back to a question so old it’s almost embarrassing: once making a living no longer swallows eight hours of your day, what are you actually going to do with your attention?</p>
+<p>Whether your answer is Mars, ultimate truth, or a paper cone of hot fries on a pier at four in the afternoon—AI can’t give it to you.</p>
+<p>In a way, thank god it can’t.</p>
+<!-- Drop your original English seagull-fries comic here if you'd like -->
+</div>
+
+<div id="content-zh" hidden>
+<p>如果把过去几百年的学术界看作一条区块链，那“写论文”本质上是一套工作量证明（PoW）机制——只不过消耗的不是显卡的电费，而是博士生的发际线、咖啡因和周末。</p>
+<p>这套机制之所以能运转这么久，全靠一个朴素的前提：造出一篇像模像样的论文，挺费劲的。</p>
+<p>但现在，算力把这套工作量证明击穿了。一个研究生晚上放几个 Agent 出去跑实验、画图、做消融、把中式英语润色成地道的母语腔，第二天醒来就能打包投稿。更具有黑色幽默感的是，审稿人也看不过来了，于是顺手把论文丢给大模型写审稿意见，作者再让大模型写 rebuttal。整套流程像一台精密运转的永动机：AI 写，AI 审，AI 吵架，最后录用，全程几乎没有人类真正在意过里面写了什么。</p>
+<figure>
+  <img src="academic-loop.jpg" alt="手绘插画：三个机器人操作着写论文、审稿、反驳并盖章归档的环形传送带，人类研究员端着咖啡在圈外旁观" loading="lazy">
+  <figcaption>学术界 AI 永动机：AI 写，AI 审，AI 吵架，最后丝滑归档。</figcaption>
+</figure>
+<p>当顶会录用通知开始像津巴布韦央行印出来的钞票一样通货膨胀，学界最先诚实地用脚投了票。大家嘴上还在聊 peer review，身体却无比诚实地转向了另一套货币：impact、influence、X 上的一条爆款 thread、一个让人忍不住点开玩两分钟的 demo。说白了，就是 <strong>Attention</strong>。</p>
+<p>我一开始以为这只是学术圈的礼崩乐坏。但稍微抬头看一眼围墙外面，发现学术界不过是煤矿里那只叫得最响的金丝雀——它之所以显得狼狈，只是因为过去习惯了端着架子。墙外早就通胀成海了：一个人带着几个 Agent 一周能搓出三个 SaaS，信息流里塞满了字正腔圆的 AI 长文，播客、短视频、独立产品像自来水一样拧开就有。</p>
+<p>我们以为自己迎来了创造力的黄金时代，结果先迎来了供给过剩的泥石流。</p>
+
+<h2 id="cheaper-than-electricity-zh">当答案比电费还便宜</h2>
+<p>从小学奥数到硅谷面试，过去几千年里“聪明”几乎就等于“会解题”：工业时代缺产能，造工厂的赢；信息时代缺连接，做搜索的赢。游戏规则从来都很简单——世界把题甩在你脸上，谁解得快谁拿红利。</p>
+<p>现在，我们亲手造出了一台每秒吐出一百个 token、解题成本比电费还便宜的机器。</p>
+<p>这感觉就像你走进一家魔幻餐厅，后厨能在三秒内把全宇宙任何一道菜免费端到你桌上。前五分钟你觉得自己是国王；十分钟后你就会陷入一种诡异的疲惫——当“把菜做出来”不再是门槛，整张餐桌上最难的工作，突然变成了<strong>搞清楚自己到底想吃什么</strong>，以及忍住不要因为菜就摆在手边、热气腾腾的，就稀里糊涂吃下一肚子精致的垃圾。</p>
+<p>稀缺性并没有消失，它只是收拾行李搬到了楼上。</p>
+<p>无论模型的吞吐量再翻一万倍，人类身上有一个极其顽固的硬件瓶颈始终没法升级：一天还是二十四小时，眼睛还是两只，刷四十分钟信息流大脑还是会过载。生产端可以无限扩张，消费端却死死锁死在生物钟里。于是，所有的产能过剩，最终都会在出口处堵成一场剧烈的注意力饥荒。</p>
+<p>而工作本身也在变味。以后一个人同时指挥二十个 Agent 干活会变成日常，听起来很威风，但干过两天你就会发现，自己活脱脱成了一个焦头烂额的片场导演，手底下管着二十个精力无限、从不睡觉、干活飞快、但时不时会在古装剧里给你凭空塞进一只恐龙的实习生。</p>
+<figure>
+  <img src="director-agents.jpg" alt="手绘插画：疲惫的人类坐在导演椅上，周围是一群过度热情的 AI 机器人，其中一个得意地举着戴维多利亚假发的绿色霸王龙" loading="lazy">
+  <figcaption>指挥二十个从不睡觉、干活飞快、时不时会在古装剧里塞进一只恐龙的实习生。</figcaption>
+</figure>
+<p>你不再需要亲自搬砖了，但你得在无数条飞奔的分支里瞬间判断：哪条路值得继续烧算力，哪个结果必须亲自验尸，哪堆看起来金光闪闪的产出其实该直接拖进回收站。</p>
+<p>解决问题的能力正在白菜化，<strong>决定什么问题值得被解决</strong>，成了新的权力中心。</p>
+
+<h2 id="softmax-zh">人类活成了自己的 Softmax</h2>
+<p>作为一个学计算机的人，想到这里时总觉得有点荒诞的对称感。</p>
+<p>2017 年，Vaswani 等人提出 Self-Attention 时，解决的是神经网络的一个老大难问题：面对一长串输入，老办法（RNN）试图按顺序把所有信息硬塞进一个小小的隐状态里，结果读到后面忘了前面，像一个试图一口气背完整本教材、翻到第十页就把第一页忘光的学生。</p>
+<p>Attention 机制耍了一个极其聪明的花招：别试图平等地记住每一个词。面对满屋子的信息，你只需要根据当下的 Query，动态地给所有元素分配权重——重要的给到 0.85，无关的在 Softmax 之后直接打发去 0.0001 的荒原里自生自灭。</p>
+<p>十年过去了，回旋镖精准地扎回了自己眉心。</p>
+<p>我们用 Attention 造出了大模型，大模型把世界变成了百万 token 起步的上下文窗口。每天早上睁开眼，面前躺着四百篇新的 arXiv 预印本、十二个号称“彻底改变工作流”的开源项目、五十篇深度长文，以及永不枯竭的热点争议。</p>
+<p>如果你还试图靠勤奋去“处理每一个元素”，那你就是 Transformer 时代里的一台人形 RNN——还没到吃午饭，梯度就已经消失了。</p>
+<p>在这个世界里，决定一个人或者一家公司能走多远的，不再是处理速度，而是他体内的那个权重分配函数。</p>
+
+<h2 id="steering-wheel-zh">把方向盘也交出去之后</h2>
+<p>聊到这里，工程师的本能反应通常会立刻跳出来：“这有什么难的？用 AI 去过滤 AI 不就行了！”</p>
+<p>用 Agent 帮我筛论文，用推荐算法帮我挑视频，用摘要工具帮我把三万字的书压成三条 bullet points，甚至让自主 Agent 替我决定下一个研究方向该往哪走。</p>
+<p>听起来天衣无缝。但稍微停下来看一眼这幅画面，就会觉得后背发凉：</p>
+<p>AI 负责生产选项，AI 负责筛选选项，AI 负责告诉你什么值得关心——那请问，你在这个闭环里扮演什么角色？一个有体温的橡皮图章？一个负责按月交订阅费、偶尔点一下“Approve”的碳基 API？</p>
+<p>把执行外包给机器，是解放；把判断外包给机器，是退位。</p>
+<p>当任何人都能在三十秒内生成一幅 90 分的画、一篇 90 分的文章、一个 90 分的应用，<strong>选择本身就成了一种创造</strong>。过去我们总觉得“品味”是个有点矫情、属于艺术评论家和老钱阶层的词，但很快它就会变成普通人最硬的护城河。</p>
+<p>智能正在变成像自来水一样的基础设施，拧开龙头就哗哗往外流。而水龙头唯一买不来的东西，是<strong>口渴</strong>——是欲望，是审美，是那种说不清道不明、无法被写成 loss function 的偏执与心动。模型能把一件事从 0 做到 95 分，但它永远没法替你决定，这件事究竟值不值得从 0 开始。</p>
+
+<hr class="section-break">
+<p>回头看十年前后那两行一模一样的字，反讽的意味几乎要溢出来。</p>
+<p>2017 年的 <em>Attention Is All You Need</em>，教机器怎么在海量噪声里挑出重点；<br>2027 年的 <em>Attention Is All You Need</em>，逼着人类重新面对一个古老得近乎尴尬的问题：当谋生不再替你填满每天的八小时，你到底打算拿自己有限的注意力去干嘛？</p>
+<p>至于你的答案是什么——是火星、是终极真理，还是下午四点码头上刚出锅的一份薯条——AI 给不了。</p>
+<p>某种意义上，幸好它给不了。</p>
+<!-- 在这里放上你的英文原版“去码头整点薯条”海鸥漫画即可 -->
+</div>
+</article></main>
+
+<footer><a href="../../#notes">← More from Leqian Yang</a><a href="#top">Back to top ↑</a></footer>
+
+<script>
+const enBox = document.getElementById('content-en');
+const zhBox = document.getElementById('content-zh');
+const buttons = Array.from(document.querySelectorAll('.switch button'));
+const chapterLinks = Array.from(document.querySelectorAll('#chapters a'));
+const chapterTargets = {
+  en: ['#top', '#cheaper-than-electricity', '#softmax', '#steering-wheel'],
+  zh: ['#top', '#cheaper-than-electricity-zh', '#softmax-zh', '#steering-wheel-zh']
+};
+
+function setLang(lang) {
+  const isZh = lang === 'zh';
+  enBox.hidden = isZh;
+  zhBox.hidden = !isZh;
+  document.body.classList.toggle('zh', isZh);
+  document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  chapterLinks.forEach((a, i) => {
+    a.setAttribute('href', chapterTargets[lang][i]);
+    const span = a.querySelector('span');
+    if (span) span.textContent = span.dataset[lang];
+  });
+  track();
+}
+
+function track() {
+  const active = chapterLinks.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(([, el]) => el);
+  const current = active.filter(([, el]) => el.getBoundingClientRect().top < innerHeight * .32).pop() || active[0];
+  for (const pair of active) {
+    if (pair === current) pair[0].setAttribute('aria-current', 'location');
+    else pair[0].removeAttribute('aria-current');
+  }
+}
+
+buttons.forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  const url = new URL(location.href);
+  if (b.dataset.lang === 'zh') url.searchParams.set('lang', 'zh');
+  else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+}));
+
+addEventListener('scroll', track, {passive: true});
+const initLang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+setLang(initLang);
+</script>
+</body>
+</html>
