@@ -130,7 +130,7 @@ window.SITE_CONTENT = {
       "evidence": "Correct motion can be restored through internal edits. At a fixed intervention strength, effectiveness closes sharply across network depth, although stronger downstream edits can still recover physical motion. Early writability also distinguishes errors that training later corrects from those that persist. The phenomenon is reproduced in a pretrained 1.3B video model.",
       "boundary": "The effect depends on intervention location and strength. Recovering correct motion in these settings does not by itself establish a general understanding of physics.",
       "caption": "Figure 1 from the paper: appearance–motion conflicts, an internal edit that restores physical motion, and the depth boundary for a fixed-strength intervention.",
-      "status": "Research paper",
+      "status": "ICLR 2027, accepted",
       "links": [
         {
           "label": "arXiv",
@@ -186,7 +186,7 @@ window.SITE_CONTENT = {
       "meta": "AI RESEARCH · TRAINING INTUITION",
       "title": "ArchitectureIQ: On the Measure of Training Intuition",
       "description": "Before running an experiment, researchers usually have a guess about which model or optimizer will work. We built ArchitectureIQ to test whether language models can make these judgments too, and to see where their intuition breaks down.",
-      "status": "Research paper",
+      "status": "ICLR 2027, accepted",
       "links": [
         {
           "label": "arXiv",
@@ -222,7 +222,7 @@ window.SITE_CONTENT = {
       "meta": "AI RESEARCH · SCIENTIFIC UNDERSTANDING",
       "title": "AI Research Should Scale Insight, Not Just Compute",
       "description": "A better training result does not always tell us what to try next. We study how observing learning dynamics can help researchers form hypotheses, test interventions, and leave behind knowledge that others can use.",
-      "status": "Research paper",
+      "status": "arXiv preprint",
       "links": [],
       "sections": [
         {
